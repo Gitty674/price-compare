@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Compare</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#1c1c1c;background:#fafafa}
+  form{display:flex;gap:8px;flex-wrap:wrap}
+  input[type=search]{flex:1;min-width:200px}
+  input,select,button{font:inherit;padding:10px 12px;border:1px solid #ccc;border-radius:8px}
+  button{background:#1a56db;color:#fff;border-color:#1a56db;cursor:pointer}
+  .controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:16px 0}
+  .card{display:flex;gap:12px;background:#fff;border:1px solid #e4e4e4;border-radius:10px;padding:12px;margin-bottom:10px}
+  .card img{width:80px;height:80px;object-fit:contain}
+  .info{flex:1;min-width:0}
+  .price{font-size:1.25rem;font-weight:700}
+  .muted{color:#666;font-size:.9rem}
+  a{color:#1a56db}
+  .info button{padding:5px 10px;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>Price Compare</h1>
+<form id="form">
+  <input type="search" id="q" placeholder="Search a product, e.g. Sony WH-1000XM5" required>
+  <select id="country" aria-label="Country">
+    <option value="us">United States</option><option value="in">India</option>
+    <option value="uk">United Kingdom</option><option value="ca">Canada</option>
+    <option value="au">Australia</option><option value="de">Germany</option>
+    <option value="fr">France</option><option value="jp">Japan</option>
+    <option value="ae">UAE</option><option value="sg">Singapore</option>
+    <option value="br">Brazil</option>
+  </select>
+  <button>Search</button>
+</form>
+<div class="controls">
+  <label>Sort <select id="sort">
+    <option value="low">Price: lowest first</option>
+    <option value="high">Price: highest first</option>
+  </select></label>
+  <label><input type="checkbox" id="newOnly" checked> Hide used items</label>
+  <label><input type="checkbox" id="exact" checked> Title must contain my words</label>
+</div>
+<p id="status" class="muted"></p>
+<div id="results"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let items = [], query = "", country = "us";
+
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function linkTo(url, text) {
+  const a = el("a", text);
+  if (/^https?:\/\//.test(url || "")) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  return a;
+}
+async function get(params) {
+  const r = await fetch("/api/search?" + new URLSearchParams(params));
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error);
+  return data;
+}
+function render() {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = items
+    .filter(p => typeof p.value === "number")
+    .filter(p => !$("newOnly").checked || !p.used)
+    .filter(p => !$("exact").checked || words.every(w => (p.title || "").toLowerCase().includes(w)))
+    .sort((a, b) => $("sort").value === "low" ? a.value - b.value : b.value - a.value);
+
+  $("results").replaceChildren();
+  $("status").textContent = list.length ? list.length + " results" : "No results. Try unticking a box above.";
+  for (const p of list) {
+    const card = el("div", "", "card"), info = el("div", "", "info");
+    if (p.image) { const img = el("img"); img.src = p.image; img.alt = ""; card.append(img); }
+    info.append(el("div", p.title), el("div", p.price, "price"), el("div", p.store, "muted"), linkTo(p.link, "View on Google Shopping"));
+    if (p.token) {
+      const btn = el("button", "Compare stores"), box = el("div");
+      btn.onclick = async () => {
+        btn.disabled = true; box.textContent = "Loading...";
+        try {
+          const { stores } = await get({ token: p.token, country });
+          box.replaceChildren(...stores.map(s => {
+            const row = el("div");
+            row.append(linkTo(s.link, s.store), " - " + (s.total || s.price || "price not listed"));
+            return row;
+          }));
+          if (!stores.length) box.textContent = "No other stores found.";
+        } catch (e) { box.textContent = e.message; btn.disabled = false; }
+      };
+      info.append(el("br"), btn, box);
+    }
+    card.append(info);
+    $("results").append(card);
+  }
+}
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  query = $("q").value.trim(); country = $("country").value;
+  items = []; $("results").replaceChildren(); $("status").textContent = "Searching...";
+  try { items = (await get({ q: query, country })).items; render(); }
+  catch (err) { $("status").textContent = err.message; }
+};
+for (const id of ["sort", "newOnly", "exact"]) $(id).onchange = () => items.length && render();
+</script>
+</body>
+</html>
