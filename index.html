@@ -4,28 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Price Compare</title>
+<script>
+(()=>{const c=document.createElement('canvas').getContext('2d'),w=f=>{c.font='72px '+f;return c.measureText('mmmwwwlli0123').width};
+if(w('"Helvetica Neue",monospace')===w('monospace')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap';document.head.append(l)}})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Playfair+Display:wght@900&family=Marcellus&family=Poiret+One&display=swap">
 <style>
-  body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#1c1c1c;background:#fafafa}
-  form{display:flex;gap:8px;flex-wrap:wrap}
-  input[type=search]{flex:1;min-width:200px}
-  input,select,button{font:inherit;padding:10px 12px;border:1px solid #ccc;border-radius:8px}
-  button{background:#1a56db;color:#fff;border-color:#1a56db;cursor:pointer}
-  .controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:16px 0}
-  .card{display:flex;gap:12px;background:#fff;border:1px solid #e4e4e4;border-radius:10px;padding:12px;margin-bottom:10px}
-  .card img{width:80px;height:80px;object-fit:contain}
-  .info{flex:1;min-width:0}
-  .price{font-size:1.25rem;font-weight:700}
-  .muted{color:#666;font-size:.9rem}
-  a{color:#1a56db}
-  .info button{padding:5px 10px;font-size:.85rem}
+  *{box-sizing:border-box}
+  body{font-family:"Helvetica Neue",Inter,sans-serif;font-size:18px;margin:0;color:#211a3d;background:linear-gradient(160deg,#e9e3ff,#fde7f3 50%,#dff3ff) fixed;min-height:100vh}
+  .blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(50px);opacity:.6;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+  .b1{background:#8b5cf6;top:-12vmax;left:-10vmax}
+  .b2{background:#f472b6;top:30vh;right:-18vmax;animation-delay:-6s}
+  .b3{background:#38bdf8;bottom:-20vmax;left:20vw;animation-delay:-11s}
+  @keyframes drift{to{transform:translate(9vw,7vh) scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){.blob{animation:none}}
+  .glass,form,.card,#shops a{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.25));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(60,30,120,.14),inset 0 1px 1px #fff,inset 0 -8px 20px rgba(255,255,255,.25)}
+  header{max-width:1040px;margin:auto;padding:16px;text-align:center}
+  .brand{display:inline-block;background:none;border:0;color:#3b1d7a;font-size:1.5rem;font-weight:700;margin-bottom:12px}
+  form{display:flex;gap:8px;flex-wrap:wrap;max-width:720px;margin:auto;padding:10px;border-radius:28px}
+  input,select,button{font:inherit;padding:10px 14px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.6);color:inherit}
+  input[type=search]{flex:1;min-width:180px}
+  button{background:rgba(109,40,217,.9);color:#fff;cursor:pointer;font-weight:600}
+  .brand{background:none;color:#3b1d7a}
+  :focus-visible{outline:3px solid #6d28d9;outline-offset:2px}
+  main{max-width:1040px;margin:auto;padding:0 16px 32px}
+  .hero{border-radius:32px;padding:40px 24px;text-align:center}
+  .hero h1{margin:0 0 8px;font-size:clamp(1.8rem,6vw,3rem);line-height:1.15}
+  h2{font-size:1.2rem;margin:28px 0 12px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+  .tiles button{color:#211a3d;border-radius:28px;padding:22px 8px}
+  .tiles span{display:block;font-size:2.4rem}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips button{color:#3b1d7a;font-weight:400}
+  #searchView,body.searching #home{display:none}
+  body.searching #searchView{display:block}
+  .controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;margin:8px 0}
+  #shops{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+  #shops a{border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600}
+  #results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .card{display:flex;flex-direction:column;border-radius:28px;padding:14px}
+  .card img{width:100%;height:180px;object-fit:contain;margin-bottom:10px;background:#fff;border-radius:18px;padding:8px}
+  .info{min-width:0;overflow-wrap:anywhere}
+  .price{font-size:1.5rem;font-weight:700;color:#a81456;margin:6px 0}
+  .muted{color:#554d70;font-size:.9rem;text-align:center}
+  .card .muted{text-align:left}
+  a{color:#5b21b6}
+  .info button{padding:6px 12px;font-size:.85rem;margin-top:8px}
+  body{color:#000;background:linear-gradient(#182026,#56636d 25%,#cbd4dc 55%,#eef3f6 80%,#b9c5ce) fixed}
+  .blob{display:none}
+  #room{position:fixed;inset:0;width:100%;height:100%;z-index:-2;filter:blur(12px);transform:scale(1.05)}
+  #grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.25;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .brand,button.brand{background:none;color:#fff;font-size:29px;letter-spacing:-.08cm}
+  .hero.glass{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;text-align:left;padding:48px 0 72px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+  .hero h1{font-size:clamp(64px,14vw,172px);line-height:.8;letter-spacing:-.08cm;font-weight:500;margin-bottom:24px}
+  .hero p{font-size:29px;margin:0}
+  h2{display:table;font-size:29px;font-weight:500;background:#1E5557;padding:4px 12px}
+  button,input,select{font-size:18px}
+  button{background:#1E5557;color:#000;font-weight:500}
+  .tiles button,.chips button{color:#000}
+  .price,a{color:#000}
+  .muted{color:#182026;font-size:18px}
+  .info button{font-size:18px}
+  :focus-visible{outline:3px solid #000}
+  @font-face{font-family:LabelFont;src:local("ITC Century Std Light Condensed"),local("ITCCenturyStd-LightCond"),url("fonts/century.woff2") format("woff2");font-display:swap}
+  @font-face{font-family:CategoryFont;src:local("Revista Black Aromatica"),local("Revista Black"),url("fonts/revista.woff2") format("woff2");font-display:swap}
+  @font-face{font-family:HeadingFont;src:local("Taberna Serif Yana Regular"),local("Taberna Serif Yana"),url("fonts/taberna.woff2") format("woff2");font-display:swap}
+  @font-face{font-family:SearchFont;src:local("Edelweiss Wright Deco Light"),local("Edelweis Wright Deco Light"),url("fonts/edelweiss.woff2") format("woff2");font-display:swap}
+  body{color:#E8EDF5;background:#0B0F19}
+  #grain{opacity:.12}
+  form{border:1px solid #CBD5E1}
+  .glass:not(.hero),.card,#shops a{background:rgba(255,255,255,.07);border-color:rgba(203,213,225,.25);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.18)}
+  form{background:rgba(255,255,255,.07)}
+  input,select{background:#141a28;color:#E8EDF5;border-color:#334155}
+  button,.info button{background:#1E5557;color:#fff}
+  .brand,button.brand{background:none}
+  .tiles button,.chips button{color:#E8EDF5}
+  .tiles button{font:300 29px LabelFont,"Instrument Serif",serif}
+  .tiles svg{display:block;width:44px;height:44px;margin:0 auto 12px;fill:none;stroke:#85CE00;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  h2{font:900 29px CategoryFont,"Playfair Display",serif;background:#1E5557;color:#fff}
+  .hero h1,.hero p{font-family:HeadingFont,Marcellus,serif;font-weight:400}
+  form input,form button{font-family:SearchFont,"Poiret One",sans-serif}
+  form button{font-size:29px}
+  .price,a,.muted{color:#E8EDF5}
+  :focus-visible{outline:3px solid #85CE00}
 </style>
 </head>
 <body>
-<h1>Price Compare</h1>
+<canvas id="room" aria-hidden="true"></canvas><div id="grain"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<header>
+<button type="button" class="brand" id="homeBtn">Price Compare</button>
 <form id="form">
-  <input type="search" id="q" placeholder="Search a product, e.g. Sony WH-1000XM5" required>
+  <input type="search" id="q" placeholder="Search a product, e.g. Sony WH-1000XM5" aria-label="Product" required>
   <select id="country" aria-label="Country">
-    <option value="us">United States</option><option value="in">India</option>
+    <option value="us">United States</option><option value="in" selected>India</option>
     <option value="uk">United Kingdom</option><option value="ca">Canada</option>
     <option value="au">Australia</option><option value="de">Germany</option>
     <option value="fr">France</option><option value="jp">Japan</option>
@@ -34,20 +106,50 @@
   </select>
   <button>Search</button>
 </form>
+</header>
+<main>
+<div id="home">
+  <section class="hero glass">
+    <h1>Find the best price before you buy</h1>
+    <p>Pick a category or search for any product.</p>
+  </section>
+  <h2>Shop by category</h2>
+  <div class="tiles">
+    <button type="button" class="glass" data-q="smartphones"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg>Mobiles</button>
+    <button type="button" class="glass" data-q="laptops"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>Laptops</button>
+    <button type="button" class="glass" data-q="clothing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 7l2 4 2.5-1v10.5h9V10l2.5 1 2-4-5.500-3.500c-.8 2.600-6.200 2.600-7 0Z"/></svg>Fashion</button>
+    <button type="button" class="glass" data-q="shoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8v9.5h18c0-3-3-3.500-6-4.500L10 7.500 8 10Zm0 6.500h18M11 9l-1.5 1.800M13 11l-1.5 1.800"/></svg>Shoes</button>
+    <button type="button" class="glass" data-q="kitchen appliances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v6.500a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM2 12h2m16 0h2M7 7h10M12 5v2"/></svg>Kitchen</button>
+    <button type="button" class="glass" data-q="beauty products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.500l6-3V11M8 11h8v4H8Zm-1 4h10v6.500H7Z"/></svg>Beauty</button>
+  </div>
+  <h2>Popular searches</h2>
+  <div class="chips">
+    <button type="button" class="glass" data-q="hoodies">Hoodies</button>
+    <button type="button" class="glass" data-q="wireless earbuds">Wireless earbuds</button>
+    <button type="button" class="glass" data-q="smartwatch">Smartwatch</button>
+    <button type="button" class="glass" data-q="backpack">Backpack</button>
+    <button type="button" class="glass" data-q="air fryer">Air fryer</button>
+  </div>
+</div>
+<div id="searchView">
+<div id="shops"></div>
 <div class="controls">
+  <label>Store <select id="store"><option value="">All stores</option></select></label>
   <label>Sort <select id="sort">
     <option value="low">Price: lowest first</option>
     <option value="high">Price: highest first</option>
   </select></label>
   <label><input type="checkbox" id="newOnly" checked> Hide used items</label>
-  <label><input type="checkbox" id="exact" checked> Title must contain my words</label>
+  <label><input type="checkbox" id="exact"> Title must contain my words</label>
 </div>
-<p id="status" class="muted"></p>
+<p id="status" class="muted" role="status"></p>
 <div id="results"></div>
+</div>
+</main>
 
 <script>
 const $ = id => document.getElementById(id);
-let items = [], query = "", country = "us";
+let items = [], query = "", country = "in", latest = 0;
 
 function el(tag, text, cls) {
   const n = document.createElement(tag);
@@ -66,12 +168,29 @@ async function get(params) {
   if (!r.ok) throw new Error(data.error);
   return data;
 }
+function singular(w) {
+  return w.length > 3 ? w.replace(/(ch|sh|x|ss)es$/, "$1").replace(/([^s])s$/, "$1") : w;
+}
+// Links that open the same search on Indian stores (no prices are fetched from them).
+function showShops() {
+  $("shops").replaceChildren();
+  if (country !== "in" || !query) return;
+  const q = encodeURIComponent(query);
+  const shops = {
+    Flipkart: "https://www.flipkart.com/search?q=" + q,
+    Myntra: "https://www.myntra.com/" + encodeURIComponent(query.toLowerCase().replace(/\s+/g, "-")) + "?rawQuery=" + q,
+    Ajio: "https://www.ajio.com/search/?text=" + q,
+    Meesho: "https://www.meesho.com/search?q=" + q
+  };
+  for (const [name, url] of Object.entries(shops)) $("shops").append(linkTo(url, "Search " + name + " \u2197"));
+}
 function render() {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const list = items
     .filter(p => typeof p.value === "number")
     .filter(p => !$("newOnly").checked || !p.used)
-    .filter(p => !$("exact").checked || words.every(w => (p.title || "").toLowerCase().includes(w)))
+    .filter(p => !$("store").value || p.store === $("store").value)
+    .filter(p => !$("exact").checked || words.every(w => (p.title || "").toLowerCase().includes(singular(w))))
     .sort((a, b) => $("sort").value === "low" ? a.value - b.value : b.value - a.value);
 
   $("results").replaceChildren();
@@ -100,14 +219,54 @@ function render() {
     $("results").append(card);
   }
 }
-$("form").onsubmit = async e => {
-  e.preventDefault();
+async function search() {
+  const mine = ++latest;
   query = $("q").value.trim(); country = $("country").value;
-  items = []; $("results").replaceChildren(); $("status").textContent = "Searching...";
-  try { items = (await get({ q: query, country })).items; render(); }
-  catch (err) { $("status").textContent = err.message; }
-};
-for (const id of ["sort", "newOnly", "exact"]) $(id).onchange = () => items.length && render();
+  if (!document.body.classList.contains("searching")) history.pushState({}, "");
+  document.body.classList.add("searching");
+  scrollTo(0, 0);
+  items = []; showShops(); $("store").length = 1; $("store").value = ""; $("results").replaceChildren(); $("status").textContent = "Searching...";
+  try {
+    const data = await get({ q: query, country });
+    if (mine !== latest) return;
+    items = data.items;
+    for (const name of [...new Set(items.map(p => p.store).filter(Boolean))].sort()) $("store").add(new Option(name, name));
+    render();
+  } catch (err) { if (mine === latest) $("status").textContent = err.message; }
+}
+function showHome() {
+  latest++;
+  document.body.classList.remove("searching");
+  $("q").value = "";
+}
+$("form").onsubmit = e => { e.preventDefault(); search(); };
+for (const b of document.querySelectorAll("[data-q]")) b.onclick = () => { $("q").value = b.dataset.q; search(); };
+$("homeBtn").onclick = () => { if (document.body.classList.contains("searching")) history.back(); };
+onpopstate = showHome;
+for (const id of ["sort", "newOnly", "exact", "store"]) $(id).onchange = () => items.length && render();
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js';
+const cv=document.getElementById('room'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(65,1,.1,60);
+function tex(stops){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,256);stops.forEach((v,i)=>l.addColorStop(i/(stops.length-1),v));g.fillStyle=l;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const mat=s=>new THREE.MeshBasicMaterial({map:tex(s),side:THREE.BackSide});
+const wall=['#0B0F19','#0B0F19'],side=['#0B0F19','#0d1220'];
+scene.add(new THREE.Mesh(new THREE.BoxGeometry(12,4,18),[mat(side),mat(side),mat(wall),mat(['#111827','#0B0F19']),mat(wall),mat(wall)]));
+const black=new THREE.MeshBasicMaterial({color:0x64748b}),cols=[0x334155,0x1e293b,0x475569,0x1E5557];
+const add=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o)};
+for(const x of[-3.5,3.5])for(const z of[-5,0]){
+  add(.04,.04,3,black,x,-.1,z);
+  for(const e of[-1.5,1.5])add(.04,1.9,.04,black,x,-1.05,z+e);
+  for(let i=0;i<9;i++)add(.7,.95,.05,new THREE.MeshBasicMaterial({color:cols[(i+Math.abs(z))%4]}),x,-.62,z-1.3+i*.32);
+}
+function draw(){
+  const home=!document.body.classList.contains('searching'),t=home?Math.min(scrollY/500,1):0;
+  r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+  cam.position.set(0,0,8.5-t*5);cv.style.filter=`blur(${12-t*10}px)`;r.render(scene,cam);
+}
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);
+new MutationObserver(draw).observe(document.body,{attributeFilter:['class']});
+draw();
 </script>
 </body>
 </html>
