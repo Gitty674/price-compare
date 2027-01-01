@@ -191,6 +191,20 @@ body.searching footer{color:#fff}
   .price-bottom{left:-3px}
 }
 
+
+.intelligence{margin:12px 0 4px;padding:10px;border:1px solid #dcd6f7;border-radius:13px;background:#f8f7ff}
+.intelligence>button{background:#4338ca;color:#fff;border-radius:999px;padding:8px 13px;font-size:13px}
+.intelligence-body{margin-top:10px;font-size:13px;line-height:1.5;color:#25264c}
+.intelligence-body p{margin:8px 0}
+.intelligence-body a{display:inline-block;margin-right:5px}
+.price-history{display:flex;align-items:end;gap:7px;overflow-x:auto;min-height:120px;padding:10px 3px;border-bottom:1px solid #dcd6f7}
+.history-point{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:3px;min-width:42px;font-size:10px}
+.history-bar{display:block;width:22px;min-height:18px;background:linear-gradient(180deg,#8b7cf6,#4338ca);border-radius:5px 5px 0 0}
+.history-point small{max-width:55px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#666}
+.history-point b{font-size:10px}
+#filters>p{font-size:11px;line-height:1.4;color:#666}
+@media(max-width:700px){.intelligence-body{font-size:12px}.price-history{gap:4px}}
+
 </style>
 </head>
 <body>
@@ -257,11 +271,11 @@ body.searching footer{color:#fff}
 </div>
 <script>
 const $ = id => document.getElementById(id);
-let items = [], query = "", country = "in", latest = 0;
+let items = [], query = "", baseQuery = "", country = "in", latest = 0;
 
 function el(tag, text, cls) {
   const n = document.createElement(tag);
-  if (text) n.textContent = text;
+  if (text !== undefined && text !== null && text !== "") n.textContent = text;
   if (cls) n.className = cls;
   return n;
 }
@@ -273,18 +287,17 @@ function linkTo(url, text) {
 async function get(params) {
   const r = await fetch("/api/search?" + new URLSearchParams(params));
   const data = await r.json();
-  if (!r.ok) throw new Error(data.error);
+  if (!r.ok) throw new Error(data.error || "The price service failed.");
   return data;
 }
 function singular(w) {
   return w.length > 3 ? w.replace(/(ch|sh|x|ss)es$/, "$1").replace(/([^s])s$/, "$1") : w;
 }
-// Links that open the same search on Indian stores (no prices are fetched from them).
 function showShops() {
   $("shops").replaceChildren();
   if (!query) return;
   const q = encodeURIComponent(query);
-  const tld = { us: "com", in: "in", uk: "co.uk", ca: "ca", au: "com.au", de: "de", fr: "fr", jp: "co.jp", ae: "ae", sg: "sg", br: "com.br" }[country];
+  const tld = { us:"com", in:"in", uk:"co.uk", ca:"ca", au:"com.au", de:"de", fr:"fr", jp:"co.jp", ae:"ae", sg:"sg", br:"com.br" }[country];
   const shops = { Amazon: "https://www.amazon." + tld + "/s?k=" + q };
   if (country === "in") Object.assign(shops, {
     Flipkart: "https://www.flipkart.com/search?q=" + q,
@@ -292,63 +305,165 @@ function showShops() {
     Ajio: "https://www.ajio.com/search/?text=" + q,
     Meesho: "https://www.meesho.com/search?q=" + q
   });
-  for (const [name, url] of Object.entries(shops)) $("shops").append(linkTo(url, "Search " + name + " \u2197"));
+  for (const [name, url] of Object.entries(shops)) $("shops").append(linkTo(url, "Search " + name + " ↗"));
+}
+function selectedFilters() {
+  return [...$("filters").querySelectorAll("select")].map(s => [s.dataset.filter, s.value]).filter(x => x[1]);
+}
+function matchesFilters(p) {
+  const text = ((p.title || "") + " " + (p.snippet || "")).toLowerCase();
+  return selectedFilters().every(([kind, value]) => {
+    const v = value.toLowerCase();
+    if (kind === "size") return new RegExp("(^|[^a-z0-9])" + v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)", "i").test(text);
+    return text.includes(v);
+  });
 }
 function render() {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = baseQuery.toLowerCase().split(/\s+/).filter(Boolean);
   const list = items
     .filter(p => typeof p.value === "number")
     .filter(p => !$("newOnly").checked || !p.used)
     .filter(p => !$("store").value || p.store === $("store").value)
     .filter(p => !$("exact").checked || words.every(w => (p.title || "").toLowerCase().includes(singular(w))))
+    .filter(matchesFilters)
     .sort((a, b) => $("sort").value === "low" ? a.value - b.value : b.value - a.value);
 
   $("results").replaceChildren();
-  $("status").textContent = list.length ? list.length + " results" : "No results. Try unticking a box above.";
+  $("status").textContent = list.length ? list.length + " results" : "No matching results. Try changing or clearing a filter.";
   for (const p of list) {
-    const card = el("div", "", "card"), info = el("div", "", "info");
-    if (p.image) { const img = el("img"); img.src = p.image; img.alt = ""; card.append(img); }
-    info.append(el("div", p.title), el("div", p.price, "price"), el("div", p.store, "muted"), linkTo(p.link, "View on Google Shopping"));
+    const card = el("article", "", "card"), info = el("div", "", "info");
+    if (p.image) { const img = el("img"); img.src = p.image; img.alt = p.title || "Product image"; img.loading = "lazy"; card.append(img); }
+    info.append(el("div", p.title), el("div", p.price, "price"), el("div", p.store, "muted"));
+    if (p.oldPrice) {
+      const old = el("small", "Google-listed previous price: " + p.oldPrice);
+      old.style.display = "block"; old.style.color = "#62627a";
+      info.append(old);
+    }
+    info.append(linkTo(p.link, "View on Google Shopping"));
     if (p.token) {
-      const btn = el("button", "Compare stores"), box = el("div");
-      btn.onclick = async () => {
-        btn.disabled = true; box.textContent = "Loading...";
+      const intelligence = el("section", "", "intelligence");
+      const detailBtn = el("button", "Price intelligence");
+      const detailBox = el("div", "", "intelligence-body");
+      detailBtn.type = "button";
+      detailBtn.onclick = async () => {
+        if (detailBox.dataset.loaded === "yes") {
+          detailBox.hidden = !detailBox.hidden;
+          return;
+        }
+        detailBtn.disabled = true;
+        detailBtn.textContent = "Checking price data…";
+        detailBox.hidden = false;
+        detailBox.textContent = "Checking available product details and price history…";
         try {
-          const { stores } = await get({ token: p.token, country });
-          box.replaceChildren(...stores.map(s => {
-            const row = el("div");
-            row.append(linkTo(s.link, s.store), " - " + (s.total || s.price || "price not listed"));
-            return row;
-          }));
-          if (!stores.length) box.textContent = "No other stores found.";
-        } catch (e) { box.textContent = e.message; btn.disabled = false; }
+          const d = await get({ details: "1", token: p.token, country });
+          detailBox.replaceChildren();
+          detailBox.dataset.loaded = "yes";
+          const heading = el("b", "Price and product details");
+          detailBox.append(heading);
+          if (d.insightsSummary) detailBox.append(el("p", d.insightsSummary));
+          const history = (d.priceInsights && d.priceInsights.stores || []).flatMap(s =>
+            (s.prices || []).map(x => ({ store: s.store, date: x.date, price: Number(x.price) }))
+          ).filter(x => Number.isFinite(x.price));
+          const current = Number(p.value);
+          if (history.length) {
+            const values = history.map(x => x.price);
+            const low = Math.min(...values), high = Math.max(...values);
+            const status = current <= low ? "At or below the lowest price in the supplied history" :
+              current >= high ? "At or above the highest price in the supplied history" :
+              "Within the observed historical price range";
+            detailBox.append(el("p", status + "."));
+            detailBox.append(el("p", "Observed range: " + low.toLocaleString() + "–" + high.toLocaleString() + (d.priceInsights.currency ? " " + d.priceInsights.currency : "") + "."));
+            const chart = el("div", "", "price-history");
+            const min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
+            history.sort((a,b) => String(a.date).localeCompare(String(b.date))).forEach(point => {
+              const item = el("div", "", "history-point");
+              const bar = el("span", "", "history-bar");
+              bar.style.height = (18 + 62 * (point.price - min) / span) + "px";
+              bar.title = String(point.date) + ": " + point.price;
+              item.append(bar, el("small", String(point.date || "")), el("b", String(point.price)));
+              chart.append(item);
+            });
+            detailBox.append(el("p", "Available Google price observations:"), chart);
+            detailBox.append(el("p", "This comparison uses only the historical observations returned for this product; it is not a guarantee of the lowest price across every store or date."));
+          } else {
+            detailBox.append(el("p", "Historical price data is not available for this product right now. Its discount cannot be independently verified from the available history."));
+          }
+          if (d.stores && d.stores.length) {
+            detailBox.append(el("b", "Available store offers"));
+            for (const store of d.stores) {
+              const row = el("p");
+              row.append(linkTo(store.link, store.store || "Store"), " — " + (store.price || "Price not listed"));
+              if (store.originalPrice) row.append(" (listed previous price " + store.originalPrice + ")");
+              detailBox.append(row);
+            }
+          }
+          if (d.attributes && d.attributes.length) {
+            detailBox.append(el("b", "Product specifications"));
+            const specs = el("ul");
+            d.attributes.forEach(a => {
+              if (typeof a === "string") specs.append(el("li", a));
+              else if (a && typeof a === "object") specs.append(el("li", [a.name, a.value].filter(Boolean).join(": ")));
+            });
+            detailBox.append(specs);
+          }
+          detailBtn.textContent = "Hide price intelligence";
+        } catch (e) {
+          detailBox.textContent = e.message || "Could not load product intelligence.";
+          detailBtn.disabled = false;
+          detailBtn.textContent = "Try price intelligence again";
+        }
       };
-      info.append(el("br"), btn, box);
+      intelligence.append(detailBtn, detailBox);
+      info.append(intelligence);
+    } else {
+      info.append(el("small", "Detailed price history is not available for this listing.", "muted"));
     }
     info.append(cartButton(p));
     card.append(info);
     $("results").append(card);
   }
 }
+function queryVariants(q) {
+  const low = q.toLowerCase().replace(/\s+/g, " ").trim();
+  // A few complementary searches help broad apparel queries return more than one style.
+  if (/\bmen'?s?\b/.test(low) && /\bt-?shirts?\b/.test(low)) {
+    const prefix = low.replace(/\bt-?shirts?\b/, "").trim();
+    return [q, prefix + " graphic t-shirts", prefix + " polo t-shirts", prefix + " plain casual t-shirts"];
+  }
+  if (/\b(women'?s?|ladies)\b/.test(low) && /\bt-?shirts?\b/.test(low)) {
+    const prefix = low.replace(/\bt-?shirts?\b/, "").trim();
+    return [q, prefix + " printed t-shirts", prefix + " oversized t-shirts", prefix + " polo t-shirts"];
+  }
+  return [q];
+}
 async function search() {
   const mine = ++latest;
-  query = $("q").value.trim(); country = $("country").value;
-  buildFilters(query); query = [query, ...picked()].join(" ");
+  baseQuery = $("q").value.trim();
+  country = $("country").value;
+  query = baseQuery;
+  if (!baseQuery) return;
+  buildFilters(baseQuery);
   if (!document.body.classList.contains("searching")) history.pushState({}, "");
   document.body.classList.add("searching");
   scrollTo(0, 0);
-  items = []; showShops(); $("store").length = 1; $("store").value = ""; $("results").replaceChildren(); $("status").textContent = "Searching...";
+  items = []; showShops(); $("store").length = 1; $("store").value = "";
+  $("results").replaceChildren(); $("status").textContent = "Searching across product styles…";
   try {
-    const data = await get({ q: query, country });
+    const searches = queryVariants(baseQuery);
+    const responses = await Promise.all(searches.map(q => get({ q, country })));
     if (mine !== latest) return;
-    items = data.items;
+    const seen = new Set();
+    items = responses.flatMap(d => d.items || []).filter(p => {
+      const key = (p.id || p.title + "|" + p.store).toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    });
     for (const name of [...new Set(items.map(p => p.store).filter(Boolean))].sort()) $("store").add(new Option(name, name));
     render();
   } catch (err) { if (mine === latest) $("status").textContent = err.message; }
 }
 function showHome() {
   latest++;
-  filterBase = "";
   document.body.classList.remove("searching");
   $("q").value = "";
 }
@@ -365,41 +480,53 @@ for (const b of document.querySelectorAll("[data-go]")) b.onclick = () => {
 };
 </script>
 <script>
-// Filters add words to the search, so the choices depend on how stores title products.
+// Attribute filters are applied to the product title/snippet returned by Google.
+// They are useful discovery filters, but are not a substitute for verified seller specifications.
 const L = s => s.split("|");
-const FILTERS = [
-  [/watch/i, { Brand: L("Titan|Fastrack|Casio|Fossil|Apple|Samsung|Noise|boAt"), Display: L("Analog|Digital|Smartwatch"), Strap: L("Metal chain|Leather|Silicone"), "For": L("Men|Women|Kids") }],
-  [/shoe|sneaker|sandal|heels|boots|footwear/i, { "For": L("Men|Women|Kids"), "Size (UK)": L("3|4|5|6|7|8|9|10|11|12"), Brand: L("Nike|Adidas|Puma|Bata|Skechers|Campus"), Type: L("Running|Casual|Formal|Sneakers|Sandals|Heels") }],
-  [/headphone|earbud/i, { Brand: L("Sony|boAt|JBL|Apple|Samsung|Bose"), Type: L("Over ear|In ear|Wireless|Wired"), Feature: L("Noise cancelling|Gaming") }],
-  [/laptop|macbook/i, { Brand: L("HP|Dell|Lenovo|Asus|Acer|Apple"), RAM: L("8GB RAM|16GB RAM|32GB RAM"), Storage: L("256GB SSD|512GB SSD|1TB SSD"), Processor: L("Intel i3|Intel i5|Intel i7|Ryzen 5|Ryzen 7|Apple M4"), System: L("Windows 11|macOS|ChromeOS") }],
-  [/\bphone|smartphone|mobile|iphone/i, { Brand: L("Apple|Samsung|OnePlus|Xiaomi|Vivo|Oppo|Realme|Motorola"), RAM: L("4GB RAM|6GB RAM|8GB RAM|12GB RAM"), Storage: L("128GB|256GB|512GB"), Network: L("5G|4G") }],
-  [/skin/i, { Product: L("Face wash|Moisturiser|Sunscreen|Serum|Toner"), "Skin type": L("Oily skin|Dry skin|Sensitive skin|Combination skin") }],
-  [/\b(wo)?men\b|dress|shirt|jeans|kurta|hoodie|jacket|clothing/i, { "For": L("Men|Women"), Size: L("XS|S|M|L|XL|XXL"), Colour: L("Black|White|Blue|Red|Green|Pink") }]
-];
 let filterBase = "";
 function buildFilters(base) {
   if (base === filterBase) return;
   filterBase = base;
   const box = $("filters");
   box.replaceChildren();
-  const found = FILTERS.find(f => f[0].test(base));
-  if (!found) return;
-  box.append(el("b", "Filters"));
-  for (const [name, options] of Object.entries(found[1])) {
-    // Skip "For" when the search already says who it is for.
-    if (name === "For" && /\b(men|women|kids)\b/i.test(base)) continue;
-    const label = el("label", name), select = el("select");
-    select.add(new Option("Any", ""));
-    for (const o of options) select.add(new Option(o, name.startsWith("Size") ? "size " + (name === "Size" ? "" : "UK ") + o : o));
-    label.append(select);
-    box.append(label);
+  const low = base.toLowerCase();
+  let options = {};
+  if (/\b(t-?shirt|shirt|hoodie|jacket|jeans|dress|kurta|clothing|top)\b/.test(low)) {
+    options = {
+      "Audience": L("Men|Women|Unisex"),
+      "Size": L("XS|S|M|L|XL|XXL|XXXL"),
+      "Colour": L("Black|White|Blue|Navy|Red|Green|Pink|Grey|Beige|Brown"),
+      "Fabric": L("Cotton|Organic cotton|Linen|Polyester|Denim|Wool|Silk|Rayon"),
+      "Material": L("Cotton|Polyester|Cotton blend|Linen|Denim|Wool"),
+      "Purpose / style": L("Casual|Formal|Sports|Running|Oversized|Graphic|Printed|Polo|Plain")
+    };
+  } else if (/\b(shoe|sneaker|sandal|heels|boots|footwear)\b/.test(low)) {
+    options = { "Audience":L("Men|Women|Kids"), "Size":L("UK 4|UK 5|UK 6|UK 7|UK 8|UK 9|UK 10|UK 11"), "Colour":L("Black|White|Blue|Brown|Grey|Pink"), "Material":L("Leather|Mesh|Canvas|Synthetic|Suede"), "Purpose / style":L("Running|Walking|Casual|Formal|Training|Sports") };
+  } else if (/\b(phone|smartphone|mobile|iphone)\b/.test(low)) {
+    options = { "Brand":L("Apple|Samsung|OnePlus|Xiaomi|Vivo|Oppo|Realme|Motorola"), "RAM":L("4GB|6GB|8GB|12GB|16GB"), "Storage":L("128GB|256GB|512GB|1TB"), "Network":L("5G|4G"), "Colour":L("Black|White|Blue|Green|Pink") };
+  } else if (/\b(laptop|macbook)\b/.test(low)) {
+    options = { "Brand":L("HP|Dell|Lenovo|Asus|Acer|Apple"), "RAM":L("8GB|16GB|32GB"), "Storage":L("256GB SSD|512GB SSD|1TB SSD"), "Processor":L("Intel i5|Intel i7|Ryzen 5|Ryzen 7|Apple M-series") };
+  } else if (/\b(headphone|earbud)\b/.test(low)) {
+    options = { "Brand":L("Sony|boAt|JBL|Apple|Samsung|Bose"), "Type":L("Over ear|In ear|Wireless|Wired"), "Feature":L("Noise cancelling|Gaming") };
+  } else if (/\b(watch)\b/.test(low)) {
+    options = { "Brand":L("Titan|Fastrack|Casio|Fossil|Apple|Samsung|Noise|boAt"), "Display":L("Analog|Digital|Smartwatch"), "Strap":L("Metal|Leather|Silicone") };
   }
-  const apply = el("button", "Apply filters");
-  apply.type = "button";
-  apply.onclick = search;
-  box.append(apply);
+  if (!Object.keys(options).length) return;
+  box.append(el("b", "Refine results"));
+  box.append(el("p", "Filters match wording in the available product listing; check the seller page for exact size and material details."));
+  for (const [name, values] of Object.entries(options)) {
+    const label = el("label", name), select = el("select");
+    select.dataset.filter = name.toLowerCase().includes("size") ? "size" : "text";
+    select.add(new Option("Any", ""));
+    values.forEach(value => select.add(new Option(value, value)));
+    select.onchange = () => items.length && render();
+    label.append(select); box.append(label);
+  }
+  const clear = el("button", "Clear filters");
+  clear.type = "button";
+  clear.onclick = () => { box.querySelectorAll("select").forEach(s => s.value = ""); render(); };
+  box.append(clear);
 }
-const picked = () => [...$("filters").querySelectorAll("select")].map(s => s.value).filter(Boolean);
 
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("cart")) || []; } catch (e) {}
@@ -411,7 +538,7 @@ function cartButton(p) {
   const b = el("button", "Add to cart");
   b.onclick = () => {
     if (!cart.some(c => c.link === p.link && c.title === p.title))
-      cart.push({ title: p.title, price: p.price, value: p.value, store: p.store, link: p.link, country });
+      cart.push({ title:p.title, price:p.price, value:p.value, store:p.store, link:p.link, country });
     b.textContent = "Added ✓";
     saveCart();
   };
@@ -435,7 +562,7 @@ function showCart() {
 $("cartBtn").onclick = showCart;
 saveCart();
 
-const SUBS = { women: L("Dresses|Tops|Kurtas|Jeans|Handbags|Footwear|Jewellery"), men: L("T-shirts|Shirts|Jeans|Jackets|Shoes|Watches|Wallets") };
+const SUBS = { women:L("Dresses|Tops|Kurtas|Jeans|Handbags|Footwear|Jewellery"), men:L("T-shirts|Shirts|Jeans|Jackets|Shoes|Watches|Wallets") };
 for (const tile of document.querySelectorAll("[data-sub]")) tile.onclick = () => {
   const who = tile.dataset.sub;
   $("subs").replaceChildren(el("span", "Shop " + who + ":"), ...SUBS[who].map(name => {
