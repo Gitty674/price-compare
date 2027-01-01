@@ -3,99 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Price Compare</title>
+<title>Comparo</title>
 <script>
 (()=>{const c=document.createElement('canvas').getContext('2d'),w=f=>{c.font='72px '+f;return c.measureText('mmmwwwlli0123').width};
 if(w('"Helvetica Neue",monospace')===w('monospace')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap';document.head.append(l)}})();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Playfair+Display:wght@900&family=Marcellus&family=Poiret+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <style>
-  *{box-sizing:border-box}
-  body{font-family:"Helvetica Neue",Inter,sans-serif;font-size:18px;margin:0;color:#211a3d;background:linear-gradient(160deg,#e9e3ff,#fde7f3 50%,#dff3ff) fixed;min-height:100vh}
-  .blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(50px);opacity:.6;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
-  .b1{background:#8b5cf6;top:-12vmax;left:-10vmax}
-  .b2{background:#f472b6;top:30vh;right:-18vmax;animation-delay:-6s}
-  .b3{background:#38bdf8;bottom:-20vmax;left:20vw;animation-delay:-11s}
-  @keyframes drift{to{transform:translate(9vw,7vh) scale(1.15)}}
-  @media (prefers-reduced-motion:reduce){.blob{animation:none}}
-  .glass,form,.card,#shops a{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.25));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(60,30,120,.14),inset 0 1px 1px #fff,inset 0 -8px 20px rgba(255,255,255,.25)}
-  header{max-width:1040px;margin:auto;padding:16px;text-align:center}
-  .brand{display:inline-block;background:none;border:0;color:#3b1d7a;font-size:1.5rem;font-weight:700;margin-bottom:12px}
-  form{display:flex;gap:8px;flex-wrap:wrap;max-width:720px;margin:auto;padding:10px;border-radius:28px}
-  input,select,button{font:inherit;padding:10px 14px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.6);color:inherit}
-  input[type=search]{flex:1;min-width:180px}
-  button{background:rgba(109,40,217,.9);color:#fff;cursor:pointer;font-weight:600}
-  .brand{background:none;color:#3b1d7a}
-  :focus-visible{outline:3px solid #6d28d9;outline-offset:2px}
-  main{max-width:1040px;margin:auto;padding:0 16px 32px}
-  .hero{border-radius:32px;padding:40px 24px;text-align:center}
-  .hero h1{margin:0 0 8px;font-size:clamp(1.8rem,6vw,3rem);line-height:1.15}
-  h2{font-size:1.2rem;margin:28px 0 12px}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
-  .tiles button{color:#211a3d;border-radius:28px;padding:22px 8px}
-  .tiles span{display:block;font-size:2.4rem}
-  .chips{display:flex;flex-wrap:wrap;gap:10px}
-  .chips button{color:#3b1d7a;font-weight:400}
-  #searchView,body.searching #home{display:none}
-  body.searching #searchView{display:block}
-  .controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;margin:8px 0}
-  #shops{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
-  #shops a{border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600}
-  #results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-  .card{display:flex;flex-direction:column;border-radius:28px;padding:14px}
-  .card img{width:100%;height:180px;object-fit:contain;margin-bottom:10px;background:#fff;border-radius:18px;padding:8px}
-  .info{min-width:0;overflow-wrap:anywhere}
-  .price{font-size:1.5rem;font-weight:700;color:#a81456;margin:6px 0}
-  .muted{color:#554d70;font-size:.9rem;text-align:center}
-  .card .muted{text-align:left}
-  a{color:#5b21b6}
-  .info button{padding:6px 12px;font-size:.85rem;margin-top:8px}
-  body{color:#000;background:linear-gradient(#182026,#56636d 25%,#cbd4dc 55%,#eef3f6 80%,#b9c5ce) fixed}
-  .blob{display:none}
-  #room{position:fixed;inset:0;width:100%;height:100%;z-index:-2;filter:blur(12px);transform:scale(1.05)}
-  #grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.25;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .brand,button.brand{background:none;color:#fff;font-size:29px;letter-spacing:-.08cm}
-  .hero.glass{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;text-align:left;padding:48px 0 72px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
-  .hero h1{font-size:clamp(64px,14vw,172px);line-height:.8;letter-spacing:-.08cm;font-weight:500;margin-bottom:24px}
-  .hero p{font-size:29px;margin:0}
-  h2{display:table;font-size:29px;font-weight:500;background:#1E5557;padding:4px 12px}
-  button,input,select{font-size:18px}
-  button{background:#1E5557;color:#000;font-weight:500}
-  .tiles button,.chips button{color:#000}
-  .price,a{color:#000}
-  .muted{color:#182026;font-size:18px}
-  .info button{font-size:18px}
-  :focus-visible{outline:3px solid #000}
   @font-face{font-family:LabelFont;src:local("ITC Century Std Light Condensed"),local("ITCCenturyStd-LightCond"),url("fonts/century.woff2") format("woff2");font-display:swap}
   @font-face{font-family:CategoryFont;src:local("Revista Black Aromatica"),local("Revista Black"),url("fonts/revista.woff2") format("woff2");font-display:swap}
   @font-face{font-family:HeadingFont;src:local("Taberna Serif Yana Regular"),local("Taberna Serif Yana"),url("fonts/taberna.woff2") format("woff2");font-display:swap}
   @font-face{font-family:SearchFont;src:local("Edelweiss Wright Deco Light"),local("Edelweis Wright Deco Light"),url("fonts/edelweiss.woff2") format("woff2");font-display:swap}
-  body{color:#E8EDF5;background:#0B0F19}
-  #grain{opacity:.12}
-  form{border:1px solid #CBD5E1}
-  .glass:not(.hero),.card,#shops a{background:rgba(255,255,255,.07);border-color:rgba(203,213,225,.25);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.18)}
-  form{background:rgba(255,255,255,.07)}
-  input,select{background:#141a28;color:#E8EDF5;border-color:#334155}
-  button,.info button{background:#1E5557;color:#fff}
-  .brand,button.brand{background:none}
-  .tiles button,.chips button{color:#E8EDF5}
-  .tiles button{font:300 29px LabelFont,"Instrument Serif",serif}
-  .tiles svg{display:block;width:44px;height:44px;margin:0 auto 12px;fill:none;stroke:#85CE00;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-  h2{font:900 29px CategoryFont,"Playfair Display",serif;background:#1E5557;color:#fff}
-  .hero h1,.hero p{font-family:HeadingFont,Marcellus,serif;font-weight:400}
-  form input,form button{font-family:SearchFont,"Poiret One",sans-serif}
-  form button{font-size:29px}
-  .price,a,.muted{color:#E8EDF5}
-  :focus-visible{outline:3px solid #85CE00}
+*{box-sizing:border-box}
+body{margin:0;font:18px "Helvetica Neue",Inter,sans-serif;color:#fff;min-height:100vh;background:linear-gradient(160deg,#0b1030,#222a5e 45%,#4b3f8f 75%,#7a62b8) fixed}
+body.searching{color:#141a3d;background:linear-gradient(160deg,#dbe8ff,#faf8f3 45%,#e9e2ff) fixed}
+button,input,select{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-3px)}
+:focus-visible{outline:3px solid #8b7cf6;outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:18px}
+#homeBtn{font-size:29px;font-weight:700;padding:0}
+#homeBtn:before{content:"✦ ";color:#a78bfa}
+nav button{font-size:15px;padding:6px 10px;opacity:.9}
+.note{text-align:center;font-size:12px;opacity:.65;margin:10px 0 0}
+.hero{text-align:center;padding-top:56px}
+.hero h1{margin:0;font:400 clamp(40px,7vw,72px)/1.05 HeadingFont,Marcellus,serif}
+.hero em{color:#c4b5fd}
+.hero p{opacity:.85;margin:14px 0 0}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:760px;margin:36px auto 12px;padding:8px;border-radius:32px;background:rgba(255,255,255,.84);color:#141a3d;border:1px solid #CBD5E1;box-shadow:0 14px 34px rgba(10,14,50,.28);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-family:SearchFont,"Poiret One",sans-serif}
+form input{flex:1;min-width:200px;padding:10px 16px}
+form input::placeholder{color:#4a5078}
+form select{font-size:15px;max-width:145px;padding:8px 10px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(30,30,90,.16)}
+form button{background:#4338ca;color:#fff;font-weight:700;border-radius:999px;padding:12px 26px}
+.pops{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:13px}
+.pops button{padding:4px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.panel{background:#faf9ff;color:#141a3d;border-radius:28px;padding:24px;margin-top:40px}
+h2{margin:0;font:900 29px CategoryFont,"Playfair Display",serif}
+h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#4338ca;margin:24px 0 12px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
+.cat{font:300 22px LabelFont,"Instrument Serif",serif;padding:0;color:#141a3d}
+.pic{position:relative;display:grid;place-items:center;overflow:hidden;width:120px;height:120px;margin:0 auto 10px;border-radius:50%;background:#e9e3ff;border:1px solid #d9d2f7;flex:none}
+.pic svg{width:46%;height:46%;fill:none;stroke:#28306b;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;background:#e9e3ff}
+.cat:hover .pic{box-shadow:0 10px 22px rgba(67,56,202,.25)}
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.deal{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid #e3def8;border-radius:20px;background:#fff}
+.deal .pic{width:76px;height:76px;margin:0}
+.deal span:nth-child(2){flex:1}.deal small{display:block;font-size:13px;color:#4a5078}
+footer{text-align:center;font-size:14px;opacity:.8;padding:32px 0}
+#searchView,body.searching .home{display:none}body.searching #searchView{display:block}
+body.searching form{margin-top:24px}
+.controls,#shops{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:16px 0}
+.controls select,#shops a{background:#fff;border:1px solid #cfd8f5;border-radius:999px;padding:6px 14px;color:#1d4ed8;text-decoration:none}
+#status{text-align:center}
+#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.85);border:1px solid #dcd6f7;border-radius:22px;padding:14px;overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(50,60,130,.1);transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:14px}
+.price{font-size:29px;font-weight:700;color:#3730a3}.card a{color:#1d4ed8}
+.info button{display:inline-block;background:#4338ca;color:#fff;border-radius:999px;padding:6px 14px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.panel h2,.panel h3,.cat,.deal{font-family:-apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",sans-serif}
+.panel h2{font-size:24px;font-weight:700}
+.cat{font-size:16px;font-weight:600}
+.deal{font-size:16px;background:#faf8ff}
+.deal b{font-weight:700}
+.shot{width:84px;height:84px;object-fit:contain;mix-blend-mode:darken;flex:none}
+.deal em{display:inline-block;font-style:normal;font-size:12px;color:#4338ca;background:#e9e3ff;border-radius:999px;padding:2px 9px;margin-top:6px}
 </style>
 </head>
 <body>
-<canvas id="room" aria-hidden="true"></canvas><div id="grain"></div>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-<header>
-<button type="button" class="brand" id="homeBtn">Price Compare</button>
+<div class="wrap">
+<header><button type="button" id="homeBtn">Comparo</button>
+<nav><button type="button" data-go="categories">Categories</button><button type="button" data-go="trending">Trending</button><button type="button" data-go="about">About</button></nav></header>
+<p class="note">Prices come from Google results. Check the store before you buy.</p>
+<section class="hero home"><h1>Find your <em>best</em> deal.</h1><p>Compare products. Discover better prices. Shop smarter.</p></section>
 <form id="form">
-  <input type="search" id="q" placeholder="Search a product, e.g. Sony WH-1000XM5" aria-label="Product" required>
+  <input type="search" id="q" placeholder="What are you looking for today?" aria-label="Product" required>
   <select id="country" aria-label="Country">
     <option value="us">United States</option><option value="in" selected>India</option>
     <option value="uk">United Kingdom</option><option value="ca">Canada</option>
@@ -106,30 +92,11 @@ if(w('"Helvetica Neue",monospace')===w('monospace')){const l=document.createElem
   </select>
   <button>Search</button>
 </form>
-</header>
+<div class="pops home">Popular searches: <button type="button" data-q="iPhone">iPhone</button><button type="button" data-q="MacBook">MacBook</button><button type="button" data-q="Headphones">Headphones</button><button type="button" data-q="Smartwatch">Smartwatch</button><button type="button" data-q="Hoodies">Hoodies</button></div>
 <main>
-<div id="home">
-  <section class="hero glass">
-    <h1>Find the best price before you buy</h1>
-    <p>Pick a category or search for any product.</p>
-  </section>
-  <h2>Shop by category</h2>
-  <div class="tiles">
-    <button type="button" class="glass" data-q="smartphones"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg>Mobiles</button>
-    <button type="button" class="glass" data-q="laptops"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>Laptops</button>
-    <button type="button" class="glass" data-q="clothing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 7l2 4 2.5-1v10.5h9V10l2.5 1 2-4-5.500-3.500c-.8 2.600-6.200 2.600-7 0Z"/></svg>Fashion</button>
-    <button type="button" class="glass" data-q="shoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8v9.5h18c0-3-3-3.500-6-4.500L10 7.500 8 10Zm0 6.500h18M11 9l-1.5 1.800M13 11l-1.5 1.800"/></svg>Shoes</button>
-    <button type="button" class="glass" data-q="kitchen appliances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v6.500a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM2 12h2m16 0h2M7 7h10M12 5v2"/></svg>Kitchen</button>
-    <button type="button" class="glass" data-q="beauty products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.500l6-3V11M8 11h8v4H8Zm-1 4h10v6.500H7Z"/></svg>Beauty</button>
-  </div>
-  <h2>Popular searches</h2>
-  <div class="chips">
-    <button type="button" class="glass" data-q="hoodies">Hoodies</button>
-    <button type="button" class="glass" data-q="wireless earbuds">Wireless earbuds</button>
-    <button type="button" class="glass" data-q="smartwatch">Smartwatch</button>
-    <button type="button" class="glass" data-q="backpack">Backpack</button>
-    <button type="button" class="glass" data-q="air fryer">Air fryer</button>
-  </div>
+<div class="home">
+<section class="panel" id="categories"><h2>Shop by category</h2><h3>Technology</h3><div class="cats"><button type="button" class="cat" data-q="smartphones"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5ZM10.5 18.5h3"/></svg><img src="images/mobiles.png" alt="" onerror="this.remove()"></span>Mobiles</button><button type="button" class="cat" data-q="laptops"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H5ZM2.5 18.5h19"/></svg><img src="images/laptops.png" alt="" onerror="this.remove()"></span>Laptops</button><button type="button" class="cat" data-q="headphones"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4a8 8 0 0 1 16 0v4M4 14h3v6H4ZM17 14h3v6h-3Z"/></svg><img src="images/headphones.png" alt="" onerror="this.remove()"></span>Headphones</button><button type="button" class="cat" data-q="wireless earbuds"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a3.5 3.5 0 0 1 7 0v2H8.5v10h-3V10A3.5 3.5 0 0 1 4 7ZM20 7a3.5 3.5 0 0 0-7 0v2h2.500v10h3V10A3.500 3.500 0 0 0 20 7Z"/></svg><img src="images/earbuds.png" alt="" onerror="this.remove()"></span>Earbuds</button><button type="button" class="cat" data-q="smartwatch"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7ZM9 7l.5-5h5l.5 5M9 17l.5 5h5l.5-5M12 10v2.5h2"/></svg><img src="images/watches.png" alt="" onerror="this.remove()"></span>Watches</button><button type="button" class="cat" data-q="gaming console"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10c3 0 5 10 2.500 10L16 15H8l-3.500 3C2 18 4 8 7 8ZM7 11.500h3M8.500 10v3M15.500 11h.1M17 13h.1"/></svg><img src="images/gaming.png" alt="" onerror="this.remove()"></span>Gaming</button></div><h3>Lifestyle</h3><div class="cats"><button type="button" class="cat" data-q="women clothing"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3l1.500 4L6 21h12l-4.500-11L15 6V3"/></svg><img src="images/women.png" alt="" onerror="this.remove()"></span>Women</button><button type="button" class="cat" data-q="men clothing"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 3.500 3 7l2 4 2.500-1v10.500h9V10l2.500 1 2-4-5.500-3.500c-.8 2.600-6.200 2.600-7 0Z"/></svg><img src="images/men.png" alt="" onerror="this.remove()"></span>Men</button><button type="button" class="cat" data-q="shoes"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8v9.500h18c0-3-3-3.500-6-4.500L10 7.500 8 10ZM3 14.500h18"/></svg><img src="images/shoes.png" alt="" onerror="this.remove()"></span>Shoes</button><button type="button" class="cat" data-q="kitchen appliances"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM2 12h2m16 0h2M7 7h10M12 5v2"/></svg><img src="images/kitchen.png" alt="" onerror="this.remove()"></span>Kitchen</button><button type="button" class="cat" data-q="home decor"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5.500 9.500V21h13V9.500M10 21v-6h4v6"/></svg><img src="images/home.png" alt="" onerror="this.remove()"></span>Home</button><button type="button" class="cat" data-q="beauty products"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.500l6-3V11M8 11h8v4H8ZM7 15h10v6.500H7Z"/></svg><img src="images/beauty.png" alt="" onerror="this.remove()"></span>Beauty</button></div></section>
+<section class="panel" id="trending"><h2>Trending comparisons</h2><div class="deals"><button type="button" class="deal" data-q="iPhone 16"><img class="shot" src="data:image/jpeg;base64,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" alt=""><span><b>iPhone 16</b><small>Compare prices across stores</small><em>Electronics</em></span><i>›</i></button><button type="button" class="deal" data-q="Sony WH-1000XM5"><img class="shot" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABaAFADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD70ooorQoKB1oqC8u4bK1a4nbag/Mn0HvQ9NRpXdiSWaKGMyTSKi+pNZFz4ntI2228Mk2O7fIP8a8y8Y+NZnuGigcGToAOQg/x96zvDeheL/FErXMExtbI/wDLzNnYf9wDlvw4965HWk37psqaW566nia36SW7qw6hWB/LpmtKz1Czv0LWswcjqOhH4VxA8F61ptkssGprqJT70Lx+WWH+ycnJ9qWKV41TULWQiYHJP94+/se/vmqVScfiDkUup39FUtM1BdQ09ZsYcHbIv91vT+v41droTTV0YPR2YUUUUwCvMPiH4hLTHT7WULtyobrz3P8ASvQNavPsGiz3Axu27VB9T/8AqNeFXK3Osa8I4gZJJpAiD3JAH865q0r6I2pK3vM0PAvglvEusPe6kGbTrd8Fehlbrtz6dM17fFEkEaxxoqIoChVGAB6VFo2lw6NoNvpsGNsS4J/vHqWPuTk1bPBrSnBJGc5NsUEYrhtZtvsHiCaNPliuE89fYg/N+vP412tcx4rXbfWMvqJB+gNKqvduVTbuVPCdw41yW2BwksZJ/wB4dP0z+Vdtt96820W6S28SWjMPvTBPqCCP6ivSd3tRQd4hWXvDaKKK1bsrmZwvxJ1qLTtPt7dpljMjYyWA6g+vsGrl/htbpf8AjEXQ2vHaRlyQcje3yr/Mn8Ks+ONJk8R+KWubq4tjp0aBIlKeYWbHzMAeB3GfejwlfaZ4Ptbm2gtvOWdgzEEITgdAAOnNcKl792dMYvksesB8j60oXcaytM17S9UtWltJ+UHzxsMMn1/+tVW71yRmaOyJVOnmdz+Hb8f0rsc4pHOoSZ0GK5Hx5I8FjazRxeays2Y84LL8udv+16f0rIuNTjuWeNJLi7fuRyPzrnrKPULaxuxqcrtJNdNLHGZNwjjwAo6nk43fiB2rnnV5lY3jSa1L2ntHceIdM8mVHJukbCnoAcnPcYx0Nes7fevNfB0SnxfBIwzsjcj8Rj+telbvatKGkTOtqxtc14i1KX7bFpdq5XKmSdh/dHRfxP6V0tcFc3f2zxVdzA5U/KPoGx/7KKdZ2iKEbvUxvEmoRwL5SNhYkwT6Dv8Ayr5r8U/Fye38QSRabYTT2cTkedvALgdSq9cZ9a918blxpl+0bbcROc49q+fvDnh6LxD4msdLaDdHcTBZCegjHzOT/wABBrgR2qx9D/DqSfV/CNl4kug8f22ESQo3BMZ6MR79vYZ711c8ovlZEdo7NeGYHHm/T2Bz9aqyPGlvFp9gnlR7Agx0jRRjA98HA+tUNQvlVRb2y8ABAPeqTJ3NQSW5iEFsgSNDkgHge5P+NVbt7Z18ouJB3DIdp/PFZySssQReO59zSg0x3K1vc3Wi+I7eaCWQQs4ZcncuQcsAeu0jPHr9a9sBzXiU48+7tLVf9ZLOqoPUnj/2YV7bjFdOH6nNWCvK9Rd9N8V3Vu5+Znb2Ay25T+o/OvU81558StDu3jXxBYJu8pQlwij+EdG/D/D0Jqq8bxJpySepy+uyJNbODg5ByPrXlngexl0r4xPZz8Q/Zpnt3HIYfLgD3C5B+ldybr7Talwc4HT0/wA8VzMl42nawl+q58psnntjBFcZ2XXQ9ClvTFc3dwhwVQIp9eM/1qhp7GWWWVySRjqfrUE9zDPbPJbtvjkVWVvbGP6Umk3EciPEp+YHdRoBrltozTEkbOGP0qPO01JbafeavqMel2KnzZfvOeFjXuxP0/OmtXYl6G54CsP7X8WS6s65tbEeVGT/ABSHqfw4r1InNZ+jaPa6Ho0OnWgxHGOWPVj3Y+5NX67qdPkRyVJKT0G0jKroVZQykYIPQ0tFW1dEHnniD4WW19eve6FdiwnYkiJlzED7dx9OR6YrkpPhL4slmEc0mkOp6y+Y/Tvxtr3CjJ9azeHgzTna2PL7H4Spa6a8U+syfaGOcxxARj/gJ5b8xWFdfC/xVBdl7OSwbnIlWYxk/p+le21GfvGj2MOwe1l3PLbH4ZeJZmUavrkNsn8X2VNzkfUgY+uDXoeiaFp/h/TfsWm26oh5eRiWkkPqzHkmtIdKWqjTjHVImU29xcmlptOqyT//2Q==" alt=""><span><b>Sony WH-1000XM5</b><small>Compare available offers</small><em>Headphones</em></span><i>›</i></button><button type="button" class="deal" data-q="MacBook Air"><img class="shot" src="data:image/jpeg;base64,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" alt=""><span><b>MacBook Air</b><small>Explore different store prices</small><em>Laptops</em></span><i>›</i></button></div></section>
 </div>
 <div id="searchView">
 <div id="shops"></div>
@@ -146,7 +113,8 @@ if(w('"Helvetica Neue",monospace')===w('monospace')){const l=document.createElem
 <div id="results"></div>
 </div>
 </main>
-
+<footer id="about">✦ Smarter shopping. Made easier.</footer>
+</div>
 <script>
 const $ = id => document.getElementById(id);
 let items = [], query = "", country = "in", latest = 0;
@@ -245,28 +213,11 @@ $("homeBtn").onclick = () => { if (document.body.classList.contains("searching")
 onpopstate = showHome;
 for (const id of ["sort", "newOnly", "exact", "store"]) $(id).onchange = () => items.length && render();
 </script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js';
-const cv=document.getElementById('room'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(65,1,.1,60);
-function tex(stops){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,256);stops.forEach((v,i)=>l.addColorStop(i/(stops.length-1),v));g.fillStyle=l;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
-const mat=s=>new THREE.MeshBasicMaterial({map:tex(s),side:THREE.BackSide});
-const wall=['#0B0F19','#0B0F19'],side=['#0B0F19','#0d1220'];
-scene.add(new THREE.Mesh(new THREE.BoxGeometry(12,4,18),[mat(side),mat(side),mat(wall),mat(['#111827','#0B0F19']),mat(wall),mat(wall)]));
-const black=new THREE.MeshBasicMaterial({color:0x64748b}),cols=[0x334155,0x1e293b,0x475569,0x1E5557];
-const add=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o)};
-for(const x of[-3.5,3.5])for(const z of[-5,0]){
-  add(.04,.04,3,black,x,-.1,z);
-  for(const e of[-1.5,1.5])add(.04,1.9,.04,black,x,-1.05,z+e);
-  for(let i=0;i<9;i++)add(.7,.95,.05,new THREE.MeshBasicMaterial({color:cols[(i+Math.abs(z))%4]}),x,-.62,z-1.3+i*.32);
-}
-function draw(){
-  const home=!document.body.classList.contains('searching'),t=home?Math.min(scrollY/500,1):0;
-  r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
-  cam.position.set(0,0,8.5-t*5);cv.style.filter=`blur(${12-t*10}px)`;r.render(scene,cam);
-}
-addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);
-new MutationObserver(draw).observe(document.body,{attributeFilter:['class']});
-draw();
+<script>
+for (const b of document.querySelectorAll("[data-go]")) b.onclick = () => {
+  showHome();
+  $(b.dataset.go).scrollIntoView({behavior: "smooth"});
+};
 </script>
 </body>
 </html>
