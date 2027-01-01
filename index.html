@@ -89,160 +89,30 @@ body.searching #searchView{display:grid;grid-template-columns:210px minmax(0,1fr
 @media(max-width:700px){body.searching #searchView{display:block}}
 dialog{width:min(560px,92vw);border:0;border-radius:20px;color:#141a3d;font-size:15px}
 dialog button{background:#e9e3ff;border-radius:999px;padding:4px 12px}
-
-/* --- Comparo editorial layout refresh: keeps the existing navy/purple palette --- */
-.top{position:relative;overflow:hidden;padding-bottom:34px;background:radial-gradient(ellipse at 80% 25%,rgba(124,105,220,.28),transparent 34%),linear-gradient(145deg,#0b1030 0%,#20285e 52%,#493c88 100%)}
-.top>.wrap{position:relative;z-index:1}
-header{padding-top:22px;padding-bottom:14px}
-#homeBtn{font-size:31px;letter-spacing:-1.2px}
-nav{display:flex;align-items:center;gap:7px}
-nav button{border-radius:999px;padding:9px 13px}
-nav button:hover{background:rgba(255,255,255,.12)}
-#cartBtn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
-.promo{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;margin:18px 0 16px;padding:10px 18px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:linear-gradient(100deg,rgba(112,91,214,.95),rgba(63,58,164,.96));box-shadow:0 12px 30px rgba(4,8,35,.18);font-size:14px;text-align:center}
-.promo-spark{font-size:21px;color:#f7d86b}
-.promo-tag{margin-left:10px;padding:5px 11px;border-radius:999px;background:#f7d86b;color:#27234e;font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
-.note{margin:8px 0 0;text-align:left;font-size:11px;letter-spacing:.02em}
-.hero-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);align-items:center;gap:36px;padding:26px 0 18px}
-.hero{text-align:left;padding:0;min-width:0}
-.hero .eyebrow{margin-bottom:16px;color:#c9c1ff;font-size:11px;font-weight:700;letter-spacing:.17em}
-.hero h1{max-width:620px;font-size:clamp(46px,6.1vw,76px);line-height:1.02;letter-spacing:-.045em}
-.hero h1 em{color:#b6a8ff;font-style:normal}
-.hero>p{max-width:460px;margin:18px 0 0;font-size:17px;line-height:1.55;opacity:.82}
-.hero form{max-width:680px;margin:30px 0 14px;padding:7px;border-radius:18px;gap:5px;box-shadow:0 16px 38px rgba(4,8,35,.28)}
-.hero form input{min-width:130px;padding:12px 15px;font:500 14px Inter,sans-serif}
-.hero form select{max-width:125px;font:500 12px Inter,sans-serif}
-.hero form button{padding:13px 23px;border-radius:13px}
-.hero .pops{justify-content:flex-start;gap:6px;font-size:11px;opacity:.9}
-.hero .pops button{padding:6px 10px;border-color:rgba(255,255,255,.24);font-size:11px}
-.hero-visual{position:relative;min-height:365px;display:flex;align-items:center;justify-content:center;isolation:isolate}
-.visual-orbit{position:absolute;border:1px solid rgba(206,199,255,.2);border-radius:50%;transform:rotate(-18deg)}
-.orbit-one{width:330px;height:260px}
-.orbit-two{width:420px;height:310px;transform:rotate(24deg)}
-.visual-product{position:relative;z-index:2;width:min(265px,70%);min-height:255px;padding:25px 23px;border:1px solid rgba(255,255,255,.38);border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(232,228,255,.92));color:#171b46;box-shadow:0 24px 65px rgba(5,8,38,.3);transform:rotate(-3deg)}
-.visual-product-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:22px;border-radius:14px;background:#5548c9;color:#fff;font-size:23px}
-.visual-product>span{display:block;color:#5b54a3;font-size:9px;font-weight:800;letter-spacing:.15em}
-.visual-product strong{display:block;margin-top:10px;font-size:29px;line-height:1.05;letter-spacing:-.04em}
-.visual-product small{display:block;margin-top:13px;color:#6b6b86;font-size:11px}
-.visual-price{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;width:225px;padding:12px 13px;border:1px solid #e4e0fb;border-radius:14px;background:#fff;color:#171b46;box-shadow:0 12px 30px rgba(5,8,38,.2)}
-.visual-price span:nth-child(2){flex:1}
-.visual-price b,.visual-price small{display:block}
-.visual-price b{font-size:11px}
-.visual-price small{margin-top:3px;color:#72728b;font-size:9px}
-.visual-price i{color:#5147c7;font-style:normal}
-.price-top{top:40px;right:0}
-.price-bottom{bottom:38px;left:0}
-.store-dot{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;color:#fff;font-size:13px;font-weight:800}
-.dot-a{background:#5548c9}.dot-b{background:#15966b}
-.float-star{position:absolute;color:#e9ce75;font-size:28px}
-.star-a{top:22px;left:12%}.star-b{right:8%;bottom:28px}
-body.searching .top{background:#131a33;padding-bottom:12px}
-body.searching header{padding-bottom:0}
-body.searching .promo,body.searching .hero-layout{display:none}
-body.searching form{margin:12px auto}
-body.searching .tabs{display:flex}
-.panel{margin-top:30px;border:1px solid rgba(220,214,247,.85);box-shadow:0 14px 38px rgba(18,18,62,.1)}
-#categories{padding:30px}
-#trending{padding:30px}
-.panel h2{font-size:27px;letter-spacing:-.035em}
-.panel h3{margin-top:25px}
-.cats{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:20px}
-.cat{padding:13px 8px;border-radius:17px;transition:transform .2s,background .2s}
-.cat:hover{background:#f0edff;transform:translateY(-4px)}
-.cat .pic{width:104px;height:104px}
-.deals{grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
-.deal{min-height:112px;padding:15px;border-radius:18px;transition:transform .2s,box-shadow .2s}
-.deal:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(67,56,202,.12)}
-footer{margin-top:30px;padding:34px 15px;border-top:1px solid rgba(255,255,255,.13);letter-spacing:.02em}
-body.searching footer{color:#fff}
-@media(max-width:760px){
-  .top{padding-bottom:24px}
-  header{align-items:flex-start}
-  nav{flex-wrap:wrap;justify-content:flex-end;gap:2px}
-  nav button{font-size:12px;padding:7px 8px}
-  .promo{justify-content:flex-start;flex-wrap:wrap;gap:7px;margin-top:14px;font-size:12px}
-  .promo-tag{margin-left:0}
-  .hero-layout{grid-template-columns:1fr;gap:10px;padding-top:24px}
-  .hero{text-align:left}
-  .hero h1{font-size:clamp(45px,12vw,66px)}
-  .hero>p{font-size:15px}
-  .hero form{margin:23px 0 12px}
-  .hero-visual{min-height:285px;margin:0 0 4px}
-  .visual-product{min-height:215px;width:230px}
-  .visual-product strong{font-size:26px}
-  .price-top{right:0;top:14px}
-  .price-bottom{left:0;bottom:15px}
-  .orbit-one{width:270px;height:220px}
-  .orbit-two{width:320px;height:245px}
-  .pops{line-height:2}
-  #categories,#trending{padding:21px}
-}
-@media(max-width:460px){
-  header{gap:10px}
-  #homeBtn{font-size:26px}
-  nav{max-width:245px}
-  nav button{font-size:11px;padding:6px}
-  .hero form{border-radius:15px}
-  .hero form select{max-width:100px;padding:7px 5px}
-  .hero form button{padding:12px 15px}
-  .hero form input{min-width:110px;padding:10px 8px;font-size:12px}
-  .visual-price{width:195px}
-  .price-top{right:-3px}
-  .price-bottom{left:-3px}
-}
-
-
-.intelligence{margin:12px 0 4px;padding:10px;border:1px solid #dcd6f7;border-radius:13px;background:#f8f7ff}
-.intelligence>button{background:#4338ca;color:#fff;border-radius:999px;padding:8px 13px;font-size:13px}
-.intelligence-body{margin-top:10px;font-size:13px;line-height:1.5;color:#25264c}
-.intelligence-body p{margin:8px 0}
-.intelligence-body a{display:inline-block;margin-right:5px}
-.price-history{display:flex;align-items:end;gap:7px;overflow-x:auto;min-height:120px;padding:10px 3px;border-bottom:1px solid #dcd6f7}
-.history-point{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:3px;min-width:42px;font-size:10px}
-.history-bar{display:block;width:22px;min-height:18px;background:linear-gradient(180deg,#8b7cf6,#4338ca);border-radius:5px 5px 0 0}
-.history-point small{max-width:55px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#666}
-.history-point b{font-size:10px}
-#filters>p{font-size:11px;line-height:1.4;color:#666}
-@media(max-width:700px){.intelligence-body{font-size:12px}.price-history{gap:4px}}
-
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
 <header><button type="button" id="homeBtn">Comparo</button>
 <nav><button type="button" data-go="categories">Categories</button><button type="button" data-go="trending">Trending</button><button type="button" data-go="about">About</button><button type="button" id="cartBtn">🛒 Cart (<span id="count">0</span>)</button></nav></header>
-<div class="promo home"><span class="promo-spark">✦</span><span><b>Smarter shopping starts here.</b> Compare prices before you buy.</span><span class="promo-tag">COMPARE & SAVE</span></div>
 <p class="note">Prices come from Google results. Check the store before you buy.</p>
-<div class="hero-layout home">
-  <section class="hero">
-    <div class="eyebrow">PRICE COMPARISON, MADE SIMPLE</div>
-    <h1>Find your <em>best</em> deal.</h1>
-    <p>Compare products. Discover better prices. Shop smarter.</p>
-    <form id="form">
-      <input type="search" id="q" placeholder="What are you looking for today?" aria-label="Product" required>
-      <select id="country" aria-label="Country">
-        <option value="us">United States</option><option value="in" selected>India</option>
-        <option value="uk">United Kingdom</option><option value="ca">Canada</option>
-        <option value="au">Australia</option><option value="de">Germany</option>
-        <option value="fr">France</option><option value="jp">Japan</option>
-        <option value="ae">UAE</option><option value="sg">Singapore</option>
-        <option value="br">Brazil</option>
-      </select>
-      <button>Search</button>
-    </form>
-    <div class="pops home">Popular searches: <button type="button" data-q="iPhone">iPhone</button><button type="button" data-q="MacBook">MacBook</button><button type="button" data-q="Headphones">Headphones</button><button type="button" data-q="Smartwatch">Smartwatch</button><button type="button" data-q="Hoodies">Hoodies</button></div>
-  </section>
-  <aside class="hero-visual" aria-label="Illustration of product price comparison">
-    <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-    <div class="visual-product"><div class="visual-product-icon">✦</div><span>SMARTER SHOPPING</span><strong>Compare.<br>Choose. Save.</strong><small>Find the right deal for you.</small></div>
-    <div class="visual-price price-top"><span class="store-dot dot-a">A</span><span><b>Store comparison</b><small>Prices in one place</small></span><i>↗</i></div>
-    <div class="visual-price price-bottom"><span class="store-dot dot-b">₹</span><span><b>Better value, less effort</b><small>Explore available offers</small></span><i>✦</i></div>
-    <span class="float-star star-a">✦</span><span class="float-star star-b">✧</span>
-  </aside>
-</div>
+<section class="hero home"><h1>Find your <em>best</em> deal.</h1><p>Compare products. Discover better prices. Shop smarter.</p></section>
+<form id="form">
+  <input type="search" id="q" placeholder="What are you looking for today?" aria-label="Product" required>
+  <select id="country" aria-label="Country">
+    <option value="us">United States</option><option value="in" selected>India</option>
+    <option value="uk">United Kingdom</option><option value="ca">Canada</option>
+    <option value="au">Australia</option><option value="de">Germany</option>
+    <option value="fr">France</option><option value="jp">Japan</option>
+    <option value="ae">UAE</option><option value="sg">Singapore</option>
+    <option value="br">Brazil</option>
+  </select>
+  <button>Search</button>
+</form>
 <div class="tabs"><button type="button" data-q="smartphones">Mobiles</button><button type="button" data-q="laptops">Laptops</button><button type="button" data-q="headphones">Headphones</button><button type="button" data-q="watches">Watches</button><button type="button" data-q="shoes">Shoes</button><button type="button" data-q="women clothing">Women</button><button type="button" data-q="men clothing">Men</button><button type="button" data-q="skincare">Skincare</button><button type="button" data-q="beauty products">Beauty</button><button type="button" data-q="kitchen appliances">Kitchen</button><button type="button" data-q="home decor">Home</button></div>
 </div></div>
 <div class="wrap">
+<div class="pops home">Popular searches: <button type="button" data-q="iPhone">iPhone</button><button type="button" data-q="MacBook">MacBook</button><button type="button" data-q="Headphones">Headphones</button><button type="button" data-q="Smartwatch">Smartwatch</button><button type="button" data-q="Hoodies">Hoodies</button></div>
 <main>
 <div class="home">
 <section class="panel" id="categories"><h2>Shop by category</h2><h3>Technology</h3><div class="cats"><button type="button" class="cat" data-q="smartphones"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5ZM10.5 18.5h3"/></svg><img src="images/mobiles.png" alt="" onerror="this.remove()"></span>Mobiles</button><button type="button" class="cat" data-q="laptops"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H5ZM2.5 18.5h19"/></svg><img src="images/laptops.png" alt="" onerror="this.remove()"></span>Laptops</button><button type="button" class="cat" data-q="headphones"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4a8 8 0 0 1 16 0v4M4 14h3v6H4ZM17 14h3v6h-3Z"/></svg><img src="images/headphones.png" alt="" onerror="this.remove()"></span>Headphones</button><button type="button" class="cat" data-q="wireless earbuds"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a3.5 3.5 0 0 1 7 0v2H8.5v10h-3V10A3.5 3.5 0 0 1 4 7ZM20 7a3.5 3.5 0 0 0-7 0v2h2.500v10h3V10A3.500 3.500 0 0 0 20 7Z"/></svg><img src="images/earbuds.png" alt="" onerror="this.remove()"></span>Earbuds</button><button type="button" class="cat" data-q="smartwatch"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7ZM9 7l.5-5h5l.5 5M9 17l.5 5h5l.5-5M12 10v2.5h2"/></svg><img src="images/watches.png" alt="" onerror="this.remove()"></span>Watches</button><button type="button" class="cat" data-q="gaming console"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10c3 0 5 10 2.500 10L16 15H8l-3.500 3C2 18 4 8 7 8ZM7 11.500h3M8.500 10v3M15.500 11h.1M17 13h.1"/></svg><img src="images/gaming.png" alt="" onerror="this.remove()"></span>Gaming</button></div><h3>Lifestyle</h3><div class="cats"><button type="button" class="cat" data-sub="women"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3l1.500 4L6 21h12l-4.500-11L15 6V3"/></svg><img src="images/women.png" alt="" onerror="this.remove()"></span>Women</button><button type="button" class="cat" data-sub="men"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 3.500 3 7l2 4 2.500-1v10.500h9V10l2.500 1 2-4-5.500-3.500c-.8 2.600-6.200 2.600-7 0Z"/></svg><img src="images/men.png" alt="" onerror="this.remove()"></span>Men</button><button type="button" class="cat" data-q="shoes"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8v9.500h18c0-3-3-3.500-6-4.500L10 7.500 8 10ZM3 14.500h18"/></svg><img src="images/shoes.png" alt="" onerror="this.remove()"></span>Shoes</button><button type="button" class="cat" data-q="kitchen appliances"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM2 12h2m16 0h2M7 7h10M12 5v2"/></svg><img src="images/kitchen.png" alt="" onerror="this.remove()"></span>Kitchen</button><button type="button" class="cat" data-q="home decor"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5.500 9.500V21h13V9.500M10 21v-6h4v6"/></svg><img src="images/home.png" alt="" onerror="this.remove()"></span>Home</button><button type="button" class="cat" data-q="beauty products"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.500l6-3V11M8 11h8v4H8ZM7 15h10v6.500H7Z"/></svg><img src="images/beauty.png" alt="" onerror="this.remove()"></span>Beauty</button><button type="button" class="cat" data-q="skincare"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8v12H8ZM10 9V5h4v4M10 3h6M12 3v2"/></svg><img src="images/skincare.png" alt="" onerror="this.remove()"></span>Skincare</button></div><div id="subs" class="subs"></div></section>
@@ -271,11 +141,11 @@ body.searching footer{color:#fff}
 </div>
 <script>
 const $ = id => document.getElementById(id);
-let items = [], query = "", baseQuery = "", country = "in", latest = 0;
+let items = [], query = "", country = "in", latest = 0;
 
 function el(tag, text, cls) {
   const n = document.createElement(tag);
-  if (text !== undefined && text !== null && text !== "") n.textContent = text;
+  if (text) n.textContent = text;
   if (cls) n.className = cls;
   return n;
 }
@@ -287,17 +157,18 @@ function linkTo(url, text) {
 async function get(params) {
   const r = await fetch("/api/search?" + new URLSearchParams(params));
   const data = await r.json();
-  if (!r.ok) throw new Error(data.error || "The price service failed.");
+  if (!r.ok) throw new Error(data.error);
   return data;
 }
 function singular(w) {
   return w.length > 3 ? w.replace(/(ch|sh|x|ss)es$/, "$1").replace(/([^s])s$/, "$1") : w;
 }
+// Links that open the same search on Indian stores (no prices are fetched from them).
 function showShops() {
   $("shops").replaceChildren();
   if (!query) return;
   const q = encodeURIComponent(query);
-  const tld = { us:"com", in:"in", uk:"co.uk", ca:"ca", au:"com.au", de:"de", fr:"fr", jp:"co.jp", ae:"ae", sg:"sg", br:"com.br" }[country];
+  const tld = { us: "com", in: "in", uk: "co.uk", ca: "ca", au: "com.au", de: "de", fr: "fr", jp: "co.jp", ae: "ae", sg: "sg", br: "com.br" }[country];
   const shops = { Amazon: "https://www.amazon." + tld + "/s?k=" + q };
   if (country === "in") Object.assign(shops, {
     Flipkart: "https://www.flipkart.com/search?q=" + q,
@@ -305,165 +176,63 @@ function showShops() {
     Ajio: "https://www.ajio.com/search/?text=" + q,
     Meesho: "https://www.meesho.com/search?q=" + q
   });
-  for (const [name, url] of Object.entries(shops)) $("shops").append(linkTo(url, "Search " + name + " ↗"));
-}
-function selectedFilters() {
-  return [...$("filters").querySelectorAll("select")].map(s => [s.dataset.filter, s.value]).filter(x => x[1]);
-}
-function matchesFilters(p) {
-  const text = ((p.title || "") + " " + (p.snippet || "")).toLowerCase();
-  return selectedFilters().every(([kind, value]) => {
-    const v = value.toLowerCase();
-    if (kind === "size") return new RegExp("(^|[^a-z0-9])" + v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)", "i").test(text);
-    return text.includes(v);
-  });
+  for (const [name, url] of Object.entries(shops)) $("shops").append(linkTo(url, "Search " + name + " \u2197"));
 }
 function render() {
-  const words = baseQuery.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const list = items
     .filter(p => typeof p.value === "number")
     .filter(p => !$("newOnly").checked || !p.used)
     .filter(p => !$("store").value || p.store === $("store").value)
     .filter(p => !$("exact").checked || words.every(w => (p.title || "").toLowerCase().includes(singular(w))))
-    .filter(matchesFilters)
     .sort((a, b) => $("sort").value === "low" ? a.value - b.value : b.value - a.value);
 
   $("results").replaceChildren();
-  $("status").textContent = list.length ? list.length + " results" : "No matching results. Try changing or clearing a filter.";
+  $("status").textContent = list.length ? list.length + " results" : "No results. Try unticking a box above.";
   for (const p of list) {
-    const card = el("article", "", "card"), info = el("div", "", "info");
-    if (p.image) { const img = el("img"); img.src = p.image; img.alt = p.title || "Product image"; img.loading = "lazy"; card.append(img); }
-    info.append(el("div", p.title), el("div", p.price, "price"), el("div", p.store, "muted"));
-    if (p.oldPrice) {
-      const old = el("small", "Google-listed previous price: " + p.oldPrice);
-      old.style.display = "block"; old.style.color = "#62627a";
-      info.append(old);
-    }
-    info.append(linkTo(p.link, "View on Google Shopping"));
+    const card = el("div", "", "card"), info = el("div", "", "info");
+    if (p.image) { const img = el("img"); img.src = p.image; img.alt = ""; card.append(img); }
+    info.append(el("div", p.title), el("div", p.price, "price"), el("div", p.store, "muted"), linkTo(p.link, "View on Google Shopping"));
     if (p.token) {
-      const intelligence = el("section", "", "intelligence");
-      const detailBtn = el("button", "Price intelligence");
-      const detailBox = el("div", "", "intelligence-body");
-      detailBtn.type = "button";
-      detailBtn.onclick = async () => {
-        if (detailBox.dataset.loaded === "yes") {
-          detailBox.hidden = !detailBox.hidden;
-          return;
-        }
-        detailBtn.disabled = true;
-        detailBtn.textContent = "Checking price data…";
-        detailBox.hidden = false;
-        detailBox.textContent = "Checking available product details and price history…";
+      const btn = el("button", "Compare stores"), box = el("div");
+      btn.onclick = async () => {
+        btn.disabled = true; box.textContent = "Loading...";
         try {
-          const d = await get({ details: "1", token: p.token, country });
-          detailBox.replaceChildren();
-          detailBox.dataset.loaded = "yes";
-          const heading = el("b", "Price and product details");
-          detailBox.append(heading);
-          if (d.insightsSummary) detailBox.append(el("p", d.insightsSummary));
-          const history = (d.priceInsights && d.priceInsights.stores || []).flatMap(s =>
-            (s.prices || []).map(x => ({ store: s.store, date: x.date, price: Number(x.price) }))
-          ).filter(x => Number.isFinite(x.price));
-          const current = Number(p.value);
-          if (history.length) {
-            const values = history.map(x => x.price);
-            const low = Math.min(...values), high = Math.max(...values);
-            const status = current <= low ? "At or below the lowest price in the supplied history" :
-              current >= high ? "At or above the highest price in the supplied history" :
-              "Within the observed historical price range";
-            detailBox.append(el("p", status + "."));
-            detailBox.append(el("p", "Observed range: " + low.toLocaleString() + "–" + high.toLocaleString() + (d.priceInsights.currency ? " " + d.priceInsights.currency : "") + "."));
-            const chart = el("div", "", "price-history");
-            const min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
-            history.sort((a,b) => String(a.date).localeCompare(String(b.date))).forEach(point => {
-              const item = el("div", "", "history-point");
-              const bar = el("span", "", "history-bar");
-              bar.style.height = (18 + 62 * (point.price - min) / span) + "px";
-              bar.title = String(point.date) + ": " + point.price;
-              item.append(bar, el("small", String(point.date || "")), el("b", String(point.price)));
-              chart.append(item);
-            });
-            detailBox.append(el("p", "Available Google price observations:"), chart);
-            detailBox.append(el("p", "This comparison uses only the historical observations returned for this product; it is not a guarantee of the lowest price across every store or date."));
-          } else {
-            detailBox.append(el("p", "Historical price data is not available for this product right now. Its discount cannot be independently verified from the available history."));
-          }
-          if (d.stores && d.stores.length) {
-            detailBox.append(el("b", "Available store offers"));
-            for (const store of d.stores) {
-              const row = el("p");
-              row.append(linkTo(store.link, store.store || "Store"), " — " + (store.price || "Price not listed"));
-              if (store.originalPrice) row.append(" (listed previous price " + store.originalPrice + ")");
-              detailBox.append(row);
-            }
-          }
-          if (d.attributes && d.attributes.length) {
-            detailBox.append(el("b", "Product specifications"));
-            const specs = el("ul");
-            d.attributes.forEach(a => {
-              if (typeof a === "string") specs.append(el("li", a));
-              else if (a && typeof a === "object") specs.append(el("li", [a.name, a.value].filter(Boolean).join(": ")));
-            });
-            detailBox.append(specs);
-          }
-          detailBtn.textContent = "Hide price intelligence";
-        } catch (e) {
-          detailBox.textContent = e.message || "Could not load product intelligence.";
-          detailBtn.disabled = false;
-          detailBtn.textContent = "Try price intelligence again";
-        }
+          const { stores } = await get({ token: p.token, country });
+          box.replaceChildren(...stores.map(s => {
+            const row = el("div");
+            row.append(linkTo(s.link, s.store), " - " + (s.total || s.price || "price not listed"));
+            return row;
+          }));
+          if (!stores.length) box.textContent = "No other stores found.";
+        } catch (e) { box.textContent = e.message; btn.disabled = false; }
       };
-      intelligence.append(detailBtn, detailBox);
-      info.append(intelligence);
-    } else {
-      info.append(el("small", "Detailed price history is not available for this listing.", "muted"));
+      info.append(el("br"), btn, box);
     }
     info.append(cartButton(p));
     card.append(info);
     $("results").append(card);
   }
 }
-function queryVariants(q) {
-  const low = q.toLowerCase().replace(/\s+/g, " ").trim();
-  // A few complementary searches help broad apparel queries return more than one style.
-  if (/\bmen'?s?\b/.test(low) && /\bt-?shirts?\b/.test(low)) {
-    const prefix = low.replace(/\bt-?shirts?\b/, "").trim();
-    return [q, prefix + " graphic t-shirts", prefix + " polo t-shirts", prefix + " plain casual t-shirts"];
-  }
-  if (/\b(women'?s?|ladies)\b/.test(low) && /\bt-?shirts?\b/.test(low)) {
-    const prefix = low.replace(/\bt-?shirts?\b/, "").trim();
-    return [q, prefix + " printed t-shirts", prefix + " oversized t-shirts", prefix + " polo t-shirts"];
-  }
-  return [q];
-}
 async function search() {
   const mine = ++latest;
-  baseQuery = $("q").value.trim();
-  country = $("country").value;
-  query = baseQuery;
-  if (!baseQuery) return;
-  buildFilters(baseQuery);
+  query = $("q").value.trim(); country = $("country").value;
+  buildFilters(query); query = [query, ...picked()].join(" ");
   if (!document.body.classList.contains("searching")) history.pushState({}, "");
   document.body.classList.add("searching");
   scrollTo(0, 0);
-  items = []; showShops(); $("store").length = 1; $("store").value = "";
-  $("results").replaceChildren(); $("status").textContent = "Searching across product styles…";
+  items = []; showShops(); $("store").length = 1; $("store").value = ""; $("results").replaceChildren(); $("status").textContent = "Searching...";
   try {
-    const searches = queryVariants(baseQuery);
-    const responses = await Promise.all(searches.map(q => get({ q, country })));
+    const data = await get({ q: query, country });
     if (mine !== latest) return;
-    const seen = new Set();
-    items = responses.flatMap(d => d.items || []).filter(p => {
-      const key = (p.id || p.title + "|" + p.store).toLowerCase();
-      if (seen.has(key)) return false;
-      seen.add(key); return true;
-    });
+    items = data.items;
     for (const name of [...new Set(items.map(p => p.store).filter(Boolean))].sort()) $("store").add(new Option(name, name));
     render();
   } catch (err) { if (mine === latest) $("status").textContent = err.message; }
 }
 function showHome() {
   latest++;
+  filterBase = "";
   document.body.classList.remove("searching");
   $("q").value = "";
 }
@@ -480,53 +249,47 @@ for (const b of document.querySelectorAll("[data-go]")) b.onclick = () => {
 };
 </script>
 <script>
-// Attribute filters are applied to the product title/snippet returned by Google.
-// They are useful discovery filters, but are not a substitute for verified seller specifications.
+// Filters add words to the search, so the choices depend on how stores title products.
 const L = s => s.split("|");
+const FILTERS = [
+  [/watch/i, { Brand: L("Titan|Fastrack|Casio|Fossil|Apple|Samsung|Noise|boAt"), Display: L("Analog|Digital|Smartwatch"), Strap: L("Metal chain|Leather|Silicone"), "For": L("Men|Women|Kids") }],
+  [/shoe|sneaker|sandal|heels|boots|footwear/i, { "For": L("Men|Women|Kids"), "Size (UK)": L("3|4|5|6|7|8|9|10|11|12"), Brand: L("Nike|Adidas|Puma|Bata|Skechers|Campus"), Type: L("Running|Casual|Formal|Sneakers|Sandals|Heels") }],
+  [/headphone|earbud/i, { Brand: L("Sony|boAt|JBL|Apple|Samsung|Bose"), Type: L("Over ear|In ear|Wireless|Wired"), Feature: L("Noise cancelling|Gaming") }],
+  [/laptop|macbook/i, { Brand: L("HP|Dell|Lenovo|Asus|Acer|Apple"), RAM: L("8GB RAM|16GB RAM|32GB RAM"), Storage: L("256GB SSD|512GB SSD|1TB SSD"), Processor: L("Intel i3|Intel i5|Intel i7|Ryzen 5|Ryzen 7|Apple M4"), System: L("Windows 11|macOS|ChromeOS") }],
+  [/\bphone|smartphone|mobile|iphone/i, { Brand: L("Apple|Samsung|OnePlus|Xiaomi|Vivo|Oppo|Realme|Motorola"), RAM: L("4GB RAM|6GB RAM|8GB RAM|12GB RAM"), Storage: L("128GB|256GB|512GB"), Network: L("5G|4G") }],
+  [/skin/i, { Product: L("Face wash|Moisturiser|Sunscreen|Serum|Toner"), "Skin type": L("Oily skin|Dry skin|Sensitive skin|Combination skin") }],
+  [/\b(wo)?men\b|dress|shirt|jeans|kurta|hoodie|jacket|clothing|top|t-?shirt|trouser|shorts|skirt/i, {
+    "For": L("Men|Women"),
+    Size: L("XS|S|M|L|XL|XXL|XXXL|Free size"),
+    Fabric: L("Cotton|Linen|Denim|Silk|Wool|Polyester|Georgette|Chiffon|Fleece|Jersey|Knit"),
+    Material: L("100% cotton|Organic cotton|Cotton blend|Poly-cotton|Viscose|Rayon|Modal|Elastane|Nylon|Acrylic"),
+    Colour: L("Black|White|Blue|Navy|Sky blue|Red|Maroon|Pink|Green|Olive|Yellow|Beige|Brown|Grey|Purple|Orange|Multicolour")
+  }]
+];
 let filterBase = "";
 function buildFilters(base) {
   if (base === filterBase) return;
   filterBase = base;
   const box = $("filters");
   box.replaceChildren();
-  const low = base.toLowerCase();
-  let options = {};
-  if (/\b(t-?shirt|shirt|hoodie|jacket|jeans|dress|kurta|clothing|top)\b/.test(low)) {
-    options = {
-      "Audience": L("Men|Women|Unisex"),
-      "Size": L("XS|S|M|L|XL|XXL|XXXL"),
-      "Colour": L("Black|White|Blue|Navy|Red|Green|Pink|Grey|Beige|Brown"),
-      "Fabric": L("Cotton|Organic cotton|Linen|Polyester|Denim|Wool|Silk|Rayon"),
-      "Material": L("Cotton|Polyester|Cotton blend|Linen|Denim|Wool"),
-      "Purpose / style": L("Casual|Formal|Sports|Running|Oversized|Graphic|Printed|Polo|Plain")
-    };
-  } else if (/\b(shoe|sneaker|sandal|heels|boots|footwear)\b/.test(low)) {
-    options = { "Audience":L("Men|Women|Kids"), "Size":L("UK 4|UK 5|UK 6|UK 7|UK 8|UK 9|UK 10|UK 11"), "Colour":L("Black|White|Blue|Brown|Grey|Pink"), "Material":L("Leather|Mesh|Canvas|Synthetic|Suede"), "Purpose / style":L("Running|Walking|Casual|Formal|Training|Sports") };
-  } else if (/\b(phone|smartphone|mobile|iphone)\b/.test(low)) {
-    options = { "Brand":L("Apple|Samsung|OnePlus|Xiaomi|Vivo|Oppo|Realme|Motorola"), "RAM":L("4GB|6GB|8GB|12GB|16GB"), "Storage":L("128GB|256GB|512GB|1TB"), "Network":L("5G|4G"), "Colour":L("Black|White|Blue|Green|Pink") };
-  } else if (/\b(laptop|macbook)\b/.test(low)) {
-    options = { "Brand":L("HP|Dell|Lenovo|Asus|Acer|Apple"), "RAM":L("8GB|16GB|32GB"), "Storage":L("256GB SSD|512GB SSD|1TB SSD"), "Processor":L("Intel i5|Intel i7|Ryzen 5|Ryzen 7|Apple M-series") };
-  } else if (/\b(headphone|earbud)\b/.test(low)) {
-    options = { "Brand":L("Sony|boAt|JBL|Apple|Samsung|Bose"), "Type":L("Over ear|In ear|Wireless|Wired"), "Feature":L("Noise cancelling|Gaming") };
-  } else if (/\b(watch)\b/.test(low)) {
-    options = { "Brand":L("Titan|Fastrack|Casio|Fossil|Apple|Samsung|Noise|boAt"), "Display":L("Analog|Digital|Smartwatch"), "Strap":L("Metal|Leather|Silicone") };
-  }
-  if (!Object.keys(options).length) return;
-  box.append(el("b", "Refine results"));
-  box.append(el("p", "Filters match wording in the available product listing; check the seller page for exact size and material details."));
-  for (const [name, values] of Object.entries(options)) {
+  const found = FILTERS.find(f => f[0].test(base));
+  if (!found) return;
+  box.append(el("b", "Filters"));
+  for (const [name, options] of Object.entries(found[1])) {
+    // Skip "For" when the search already says who it is for.
+    if (name === "For" && /\b(men|women|kids)\b/i.test(base)) continue;
     const label = el("label", name), select = el("select");
-    select.dataset.filter = name.toLowerCase().includes("size") ? "size" : "text";
     select.add(new Option("Any", ""));
-    values.forEach(value => select.add(new Option(value, value)));
-    select.onchange = () => items.length && render();
-    label.append(select); box.append(label);
+    for (const o of options) select.add(new Option(o, name.startsWith("Size") ? "size " + (name === "Size" ? "" : "UK ") + o : o));
+    label.append(select);
+    box.append(label);
   }
-  const clear = el("button", "Clear filters");
-  clear.type = "button";
-  clear.onclick = () => { box.querySelectorAll("select").forEach(s => s.value = ""); render(); };
-  box.append(clear);
+  const apply = el("button", "Apply filters");
+  apply.type = "button";
+  apply.onclick = search;
+  box.append(apply);
 }
+const picked = () => [...$("filters").querySelectorAll("select")].map(s => s.value).filter(Boolean);
 
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("cart")) || []; } catch (e) {}
@@ -538,7 +301,7 @@ function cartButton(p) {
   const b = el("button", "Add to cart");
   b.onclick = () => {
     if (!cart.some(c => c.link === p.link && c.title === p.title))
-      cart.push({ title:p.title, price:p.price, value:p.value, store:p.store, link:p.link, country });
+      cart.push({ title: p.title, price: p.price, value: p.value, store: p.store, link: p.link, country });
     b.textContent = "Added ✓";
     saveCart();
   };
@@ -562,7 +325,7 @@ function showCart() {
 $("cartBtn").onclick = showCart;
 saveCart();
 
-const SUBS = { women:L("Dresses|Tops|Kurtas|Jeans|Handbags|Footwear|Jewellery"), men:L("T-shirts|Shirts|Jeans|Jackets|Shoes|Watches|Wallets") };
+const SUBS = { women: L("Dresses|Tops|Kurtas|Jeans|Handbags|Footwear|Jewellery"), men: L("T-shirts|Shirts|Jeans|Jackets|Shoes|Watches|Wallets") };
 for (const tile of document.querySelectorAll("[data-sub]")) tile.onclick = () => {
   const who = tile.dataset.sub;
   $("subs").replaceChildren(el("span", "Shop " + who + ":"), ...SUBS[who].map(name => {
